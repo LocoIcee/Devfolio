@@ -36,7 +36,7 @@ export const resumeData = {
     email: 'cameron13@live.ca',
   },
   summary:
-    'Versatile developer with hands on experience in systems support, full stack web development, and team leadership. Passionate about blending creative problem solving with resilient, user focused software.',
+    'Computer science graduate with experience in IT troubleshooting, Python automation, and web development. At Alta E-Solutions I built tools for audit reporting and Windows enrollment checks. At the CRA I review reassessment requests and supporting documents.',
   highlights: [
     {
       title: 'Multi-platform Technologist',
@@ -51,7 +51,7 @@ export const resumeData = {
     {
       title: 'Software Development',
       description:
-        'Hands on experience in C++, Java, JavaScript, and Python with projects ranging from gaming simulations to production ready web applications.',
+        'Experience with C++, Java, JavaScript, and Python through university projects, workplace automation, and web development.',
     },
     {
       title: 'Driven Collaborator',
@@ -72,18 +72,45 @@ export const resumeData = {
     },
   ] satisfies ResumeEducation[],
   technicalProjects: [
-    'Designed and developed hotel management software solutions within a collaborative development team.',
-    'Built and deployed secure, interactive websites that enable users to explore tailored content and services.'
+    'Built a Python and DuckDB tool that combines audit and inventory CSVs into standardized reports at Alta E-Solutions.',
+    'Worked in university teams on hotel management software and a distributed Java crossword application.',
+    'Designed and built the DevTech Solutions website to showcase web development services and capabilities.',
+  ],
+  certifications: [
+    { name: 'Cloud Fundamentals', status: 'Nov 27, 2025' },
+    { name: 'AWS Cloud Practitioner', status: 'In progress' },
   ],
   experience: [
+    {
+      role: 'SP-03 Reassessment Processing Clerk',
+      company: 'Canada Revenue Agency',
+      location: 'Calgary, AB',
+      timeframe: 'Sept 2026 – Present',
+      achievements: [
+        'Review reassessment requests and supporting documents to determine the appropriate processing action under established procedures.',
+        'Process reassessments across internal systems, verify taxpayer information, and maintain confidentiality and accuracy.',
+        'Identify discrepancies, refer cases to the appropriate department, and prepare written correspondence when needed.',
+      ],
+    },
+    {
+      role: 'SP-04 Taxpayer Services Agent',
+      company: 'Canada Revenue Agency',
+      location: 'Calgary, AB',
+      timeframe: 'Feb 2026 – Sept 2026',
+      achievements: [
+        'Answered taxpayer enquiries about taxes, benefits, and account matters and explained the next steps.',
+        'Researched accounts across internal systems, verified information, and applied current policies and procedures.',
+        'Handled a high volume of enquiries and used active listening and problem solving to address concerns.',
+      ],
+    },
     {
       role: 'Computer Technician',
       company: 'ALTA E-Solutions',
       location: 'Calgary, AB',
-      timeframe: 'Aug 2025 — Present',
+      timeframe: 'Aug 2025 – Feb 2026',
       achievements: [
-        'Audit and prepare IT equipment for refurbishing, including setup, diagnostics, and detailed reporting on device health.',
-        'Manage electronic inventory systems, ensuring accurate documentation for all incoming and outgoing assets.',
+        'Audited and prepared IT equipment for data wiping and refurbishment, including setup, diagnostics, and reporting on device condition.',
+        'Managed electronic inventory records for incoming and outgoing devices.',
         'Built a Python/DuckDB pipeline to merge audit and inventory CSVs into automated, standardized reports, reducing manual processing time.',
         'Built a reusable USB based Windows OOBE environment that auto resets Autopilot state, speeding up the current enrollment check process by removing the need to reimage systems.',
         'Deployed a self hosted Snipe-IT system via Docker for secure, on prem asset tracking and audit management.'
@@ -96,7 +123,7 @@ export const resumeData = {
       timeframe: 'Sept 2020 — Sept 2021',
       achievements: [
         'Analyzed factory order discrepancies and production efficiency to propose process improvements.',
-        'Led a team of 3–4 to streamline inventory management practices, improving turnaround for shipping and receiving.',
+        'Led a team of 4–5 to streamline inventory management practices, improving turnaround for shipping and receiving.',
       ],
     },
     {
@@ -107,16 +134,6 @@ export const resumeData = {
       achievements: [
         'Supported multiple construction projects, stepping into varied roles to meet tight deadlines.',
         'Built strong relationships with clients by proactively identifying needs and taking ownership of additional tasks.',
-      ],
-    },
-    {
-      role: 'Sales Associate',
-      company: 'Canadian Tire',
-      location: 'Brooks, AB',
-      timeframe: 'Jan 2017 — Aug 2019',
-      achievements: [
-        'Leveraged deep product knowledge to guide customers toward the right solutions while maintaining positive rapport.',
-        'Ensured accurate transactions and a seamless checkout experience through attentive customer service.',
       ],
     },
   ] satisfies ResumeExperience[],

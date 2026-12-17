@@ -43,6 +43,33 @@ export default function ProjectCard({ project }: ProjectProps) {
   const projectImage = project.imageUrl?.trim() || '';
   const hasImage = Boolean(projectImage);
 
+  if (!hasImage && !project.githubUrl && !project.demoUrl) {
+    return (
+      <motion.article
+        ref={ref}
+        variants={cardVariants}
+        initial="hidden"
+        animate={inView ? 'visible' : 'hidden'}
+        className="flex h-full min-h-52 flex-col justify-between gap-5 rounded-xl border border-white/10 bg-slate-900/85 p-6"
+      >
+        <div>
+          {project.featured && (
+            <Badge className="mb-3 bg-teal-500/50 hover:bg-green-700">Featured</Badge>
+          )}
+          <h3 className="mb-2 text-xl font-bold text-white">{project.title}</h3>
+          <p className="text-sm leading-relaxed text-gray-300">{project.description}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {project.technologies.map((technology) => (
+            <Badge variant="outline" key={technology} className="bg-black/50 text-xs">
+              {technology}
+            </Badge>
+          ))}
+        </div>
+      </motion.article>
+    );
+  }
+
   return (
     <motion.div
       ref={ref}
@@ -86,8 +113,8 @@ export default function ProjectCard({ project }: ProjectProps) {
           </motion.h3>
           
           <motion.p 
-            className="text-sm text-gray-300 mb-4 line-clamp-2"
-            animate={isHovered ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
+            className={`text-sm text-gray-300 mb-4 ${hasImage ? 'line-clamp-2' : 'line-clamp-3'}`}
+            animate={isHovered || !hasImage ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
             {project.description}
@@ -95,7 +122,7 @@ export default function ProjectCard({ project }: ProjectProps) {
           
           <motion.div 
             className="flex flex-wrap gap-2 mb-4"
-            animate={isHovered ? { y: 0, opacity: 1 } : { y: 30, opacity: 0 }}
+            animate={isHovered || !hasImage ? { y: 0, opacity: 1 } : { y: 30, opacity: 0 }}
             transition={{ duration: 0.3, delay: 0.1 }}
           >
             {project.technologies.slice(0, 4).map((tech, index) => (

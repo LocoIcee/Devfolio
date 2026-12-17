@@ -26,7 +26,7 @@ export default function About() {
         'Built an Arduino powered hydroponic system that monitored saturation level and adjusted water flow accordingly, earning a grant and proving how creativity, code, and sustainability fit together.'
     },
     {
-      year: '2019–2023',
+      year: '2018–2025',
       title: 'Building the Foundation — BSc in Computer Science',
       company: 'Mount Royal University',
       icon: GraduationCap,
@@ -35,19 +35,35 @@ export default function About() {
     },
     {
       year: '2022–Present',
-      title: 'Creating for Others — Freelance Web Projects',
-      company: 'Devtech Solutions',
+      title: 'Web Development and DevTech Solutions',
+      company: 'DevTech Solutions',
       icon: UserRoundPen,
       description:
-        'Designed and delivered custom websites for local businesses and personal ventures, sharpening user focused development and an eye for performance.'
+        'Designed and built the DevTech Solutions website to showcase web services, with a focus on responsive design, branding, and clear content.'
     },
     {
-      year: '2025–Present',
+      year: 'Aug 2025 – Feb 2026',
       title: 'Professional Growth — Computer Technician',
       company: 'ALTA E-Solutions',
       icon: Briefcase,
       description:
-        'At Alta E-Solutions, I audit and prepare IT equipment for data wiping and refurbishing while managing electronic inventory records. I also built a Python/DuckDB pipeline to automate report generation, built a reusable USB external drive checking for Autopilot, speeding up the current enrollment check process by removing the need to reimage systems and deployed a self-hosted Snipe-IT system via Docker for secure on prem asset tracking.'
+        'At Alta E-Solutions, I diagnosed and prepared equipment for refurbishment, built a Python/DuckDB reporting tool and a USB-based Windows Autopilot check, and deployed Snipe-IT with Docker for on-premises asset tracking.'
+    },
+    {
+      year: 'Feb 2026 – Sept 2026',
+      title: 'SP-04 Taxpayer Services Agent',
+      company: 'Canada Revenue Agency',
+      icon: Briefcase,
+      description:
+        'Answered taxpayer enquiries, researched accounts across internal systems, and explained tax, benefit, and account information.'
+    },
+    {
+      year: 'Sept 2026 – Present',
+      title: 'SP-03 Reassessment Processing Clerk',
+      company: 'Canada Revenue Agency',
+      icon: Briefcase,
+      description:
+        'Review reassessment requests and supporting documents, process or route cases, and prepare written responses when needed.'
     },
     {
       year: 'Future Goals',
@@ -114,7 +130,7 @@ export default function About() {
                 My experience spans frontend and backend technologies, where I&apos;ve contributed to projects that solve real-world challenges and improve user workflows. I&apos;m a continuous learner, always exploring new frameworks and tools to deliver modern, reliable solutions.
               </p>
               <p className="text-lg leading-relaxed">
-                Outside of coding, I&apos;m a hands on creator, whether I&apos;m 3D printing prototypes, working on cars, or experimenting with game tech. I enjoy challenges that blend creativity and engineering, and I&apos;m excited to keep growing as a developer and contributing to projects that make a lasting impact.
+                Outside work, I like working on cars, building custom electronics, and fixing things for friends and family. When I&apos;m not tinkering, I enjoy playing volleyball and getting outside with my dogs.
               </p>
               </motion.div>
               <motion.div variants={itemVariants}>

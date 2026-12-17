@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import AnimatedText from '@/components/AnimatedText';
 import ProjectCard from '@/components/ProjectCard';
+import BuildNote, { isBuildNote } from '@/components/BuildNote';
 import ParticleBackground from '@/components/ParticleBackground';
 import { motion } from 'framer-motion';
 
@@ -18,7 +19,6 @@ interface Project {
 
 export default function Projects() {
   const [projects, setProjects] = useState<Project[]>([]);
-  const [filter, setFilter] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
 
   // Simulated data fetch - in a real application, you would fetch from an API
@@ -27,25 +27,79 @@ export default function Projects() {
       // This is sample data - replace with actual GitHub API calls if needed
       const dummyProjects: Project[] = [
         {
-          id: 1,
-          title: 'Devtech Solutions',
+          id: 4,
+          title: 'Audit Reporting Automation',
           description:
-            'Consulting and solutions hub featuring a service catalog, quote intake, and CRM integrations tailored for small businesses.',
+            'At Alta E-Solutions, I built a tool that matches audit and inventory CSVs by device serial number and generates a standardized report.',
+          technologies: ['Python', 'DuckDB', 'CSV'],
+          imageUrl: '',
+          featured: true,
+        },
+        {
+          id: 5,
+          title: 'Home Lab Networking',
+          description:
+            'Researched and selected an Intel N150-based device for my home router, then installed and configured OPNsense on it. I set up Kea DHCP and Unbound DNS and troubleshot devices that connected to Wi-Fi but could not reach the internet.',
+          technologies: ['OPNsense', 'Kea DHCP', 'Unbound DNS'],
+          imageUrl: '',
+          featured: true,
+        },
+        {
+          id: 6,
+          title: 'WLED Lighting and Custom PCB',
+          description:
+            'Built and installed two under-cabinet lighting units. I co-designed the custom PCB and ordered it from a manufacturer in China, selected a USB-C power bank that met the power requirements and addressable LED strips, and 3D-printed the enclosures and mounting brackets.',
+          technologies: ['ESP32', 'WLED', 'Custom PCB', 'USB-C Power Delivery', '3D Printing'],
+          imageUrl: '',
+          featured: true,
+        },
+        {
+          id: 7,
+          title: 'Self-Hosted Home Assistant',
+          description:
+            'Set up Home Assistant on a Raspberry Pi 5. I worked on integrating door locks, lights, and RTSP cameras with Frigate, and tested alerts and a room dashboard built around day-to-day controls.',
+          technologies: ['Home Assistant', 'Raspberry Pi 5', 'Frigate', 'RTSP'],
+          imageUrl: '',
+          featured: false,
+        },
+        {
+          id: 8,
+          title: 'Local AI Agent Setup',
+          description:
+            'Set up and tested local models with Ollama and experimented with Hermes agents for Home Assistant and OPNsense. I helped define what each agent could do and used an Obsidian vault as a shared reference for troubleshooting.',
+          technologies: ['Ollama', 'Hermes', 'Obsidian', 'Docker'],
+          imageUrl: '',
+          featured: false,
+        },
+        {
+          id: 9,
+          title: 'PC Builds and Hardware Repair',
+          description:
+            'I built several gaming PCs for myself and friends and diagnosed motherboard issues on laptops. On a budget build using secondhand parts, I traced the problem to a bent contact inside the AM4 socket. I removed the socket cover, straightened the contact, and confirmed the PC worked after reassembly.',
+          technologies: ['PC Assembly', 'AM4', 'Motherboard Diagnostics'],
+          imageUrl: '',
+          featured: false,
+        },
+        {
+          id: 1,
+          title: 'DevTech Solutions',
+          description:
+            'A responsive website I built to showcase DevTech Solutions and its web development services for small businesses.',
           technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
           imageUrl: '/images/devtechsolutions.png',
           demoUrl: 'https://devtechsolutions.ca',
-          featured: true,
+          featured: false,
         },
         {
           id: 2,
           title: 'Almost Home Canine Rescue (AHCR)',
           description:
-            'Full-featured rescue platform with dynamic pet listings, foster workflows, and donation processing powered by Stripe and PayPal integrations.',
-          technologies: ['Next.js', 'React', 'Supabase', 'Stripe', 'PayPal'],
+            'A React and Next.js website prototype I contributed to for Almost Home Canine Rescue.',
+          technologies: ['Next.js', 'React'],
           imageUrl: '/images/ahcr.png',
           githubUrl: 'https://github.com/LocoIcee/AHCR',
           demoUrl: 'https://ahcr.vercel.app/',
-          featured: true,
+          featured: false,
         },
         {
           id: 3,
@@ -56,7 +110,7 @@ export default function Projects() {
           imageUrl: '/images/yasinaslight.png',
           githubUrl: 'https://github.com/LocoIcee/Yasinaslight',
           demoUrl: 'https://yasinaslight.vercel.app',
-          featured: true,
+          featured: false,
         }
       ];
       
@@ -67,11 +121,13 @@ export default function Projects() {
     fetchProjects();
   }, []);
 
-  const filteredProjects = filter === 'all'
-    ? projects
-    : filter === 'featured'
-      ? projects.filter(project => project.featured)
-      : projects;
+  const buildNotes = projects.flatMap(project =>
+    isBuildNote(project.id) ? [{ ...project, id: project.id }] : [],
+  );
+  const websites = projects.filter(project => !isBuildNote(project.id));
+  const leadNotes = buildNotes.filter(project => project.featured)
+    .sort((a, b) => Number(b.id === 6) - Number(a.id === 6));
+  const otherNotes = buildNotes.filter(project => !project.featured);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -93,41 +149,44 @@ export default function Projects() {
           className="text-4xl md:text-5xl font-bold mb-8 text-center text-transparent bg-clip-text bg-linear-to-r from-blue-400 via-teal-500 to-green-500"
         />
         
-        <div className="max-w-md mx-auto mb-12 flex justify-center">
-          <div className="bg-white/10 backdrop-blur-md rounded-full p-1 flex">
-            <button 
-              onClick={() => setFilter('all')} 
-              className={`px-6 py-2 rounded-full transition-all ${filter === 'all' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-white'}`}
-            >
-              All Projects
-            </button>
-            <button 
-              onClick={() => setFilter('featured')} 
-              className={`px-6 py-2 rounded-full transition-all ${filter === 'featured' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-white'}`}
-            >
-              Featured
-            </button>
-          </div>
-        </div>
-
         {isLoading ? (
           <div className="flex justify-center items-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
           </div>
         ) : (
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {filteredProjects.map(project => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </motion.div>
+          <div className="mx-auto max-w-6xl space-y-12">
+            {buildNotes.length > 0 && (
+              <section aria-labelledby="build-notes-title">
+                <h2 id="build-notes-title" className="text-3xl font-semibold tracking-tight text-white">Build Notes</h2>
+                <p className="mb-6 mt-2 text-sm text-slate-300">What I built, how I tested it, and what I learned.</p>
+                <div className="space-y-4">
+                  {leadNotes.map(project => <BuildNote key={project.id} {...project} />)}
+                </div>
+                {otherNotes.length > 0 && (
+                  <div className="mt-8 space-y-3">
+                    <h3 className="mb-4 text-lg font-semibold text-white">More technical projects</h3>
+                    {otherNotes.map(project => <BuildNote key={project.id} {...project} />)}
+                  </div>
+                )}
+              </section>
+            )}
+            {websites.length > 0 && (
+              <section aria-labelledby="websites-title">
+                <h2 id="websites-title" className="mb-5 text-3xl font-semibold tracking-tight text-white">Websites</h2>
+                <motion.div
+                  variants={containerVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                >
+                  {websites.map(project => <ProjectCard key={project.id} project={project} />)}
+                </motion.div>
+              </section>
+            )}
+          </div>
         )}
 
-        {!isLoading && filteredProjects.length === 0 && (
+        {!isLoading && projects.length === 0 && (
           <div className="text-center py-12">
             <p className="text-xl text-gray-400">No projects found.</p>
           </div>

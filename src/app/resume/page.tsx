@@ -206,6 +206,14 @@ export default function ResumePage() {
                 </motion.div>
               ))}
             </div>
+            <div className="mt-6 rounded-2xl border border-gray-800 bg-white/5 p-6">
+              <h3 className="text-lg font-semibold text-white">Certificates and Training</h3>
+              <ul className="mt-3 space-y-2 text-sm text-gray-300">
+                {resumeData.certifications.map(({ name, status }) => (
+                  <li key={name}>{name} <span className="text-gray-400">· {status}</span></li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
 
           <motion.div
